@@ -1,0 +1,81 @@
+<!--pages/userInfo/userInfo.wxml-->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <view class="header-left" bindtap="onNavBack">
+      <van-icon name="arrow-left" size="24px" color="#333" />
+    </view>
+    <view class="header-title">个人信息</view>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 加载中 -->
+  <van-loading wx:if="{{isLoading}}" class="loading" size="24px" vertical>加载中...</van-loading>
+
+  <!-- 个人信息列表 -->
+  <view class="user-info" wx:if="{{!isLoading}}">
+    <!-- 头像 -->
+    <button class="avatar-item-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <view class="info-item">
+        <view class="item-label">头像</view>
+        <view class="item-content">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          <van-icon name="arrow" size="16px" color="#999" />
+        </view>
+      </view>
+    </button>
+
+    <!-- 昵称 -->
+    <view class="info-item" bindtap="updateNickname">
+      <view class="item-label">昵称</view>
+      <view class="item-content">
+        <text>{{userInfo.nickName}}</text>
+        <van-icon name="arrow" size="16px" color="#999" />
+      </view>
+    </view>
+
+    <!-- 性别 -->
+    <view class="info-item">
+      <view class="item-label">性别</view>
+      <view class="item-content">
+        <text>{{genderText[userInfo.gender]}}</text>
+      </view>
+    </view>
+
+    <!-- 地区 -->
+    <block wx:if="{{userInfo.country || userInfo.province || userInfo.city}}">
+      <view class="info-item">
+        <view class="item-label">地区</view>
+        <view class="item-content">
+          <text>{{userInfo.country}} {{userInfo.province}} {{userInfo.city}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 手机号 -->
+    <block wx:if="{{userInfo.phone}}">
+      <view class="info-item">
+        <view class="item-label">手机号</view>
+        <view class="item-content">
+          <text>{{userInfo.phone}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tips" wx:if="{{!isLoading}}">
+    部分信息来自微信授权，无法修改
+  </view>
+
+  <!-- 昵称操作菜单 -->
+  <van-action-sheet
+    show="{{ showNicknameActions }}"
+    actions="{{ nicknameActions }}"
+    cancel-text="取消"
+    close-on-click-action
+    bind:close="onCloseNicknameActions"
+    bind:select="onSelectNicknameAction"
+    bind:cancel="onCloseNicknameActions"
+  />
+</view>

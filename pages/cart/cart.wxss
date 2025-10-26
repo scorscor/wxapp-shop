@@ -1,0 +1,228 @@
+.cart-page {
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+
+/* 店铺信息 */
+.shop-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+}
+
+.shop-name {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.edit {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 配送信息 */
+.delivery-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  margin-top: 2rpx;
+}
+
+.delivery-text {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.tag {
+  color: #ff4444;
+  background: #fff0f0;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+/* 购物车列表 */
+.cart-list {
+  margin-top: 20rpx;
+  background: #fff;
+}
+
+.cart-item {
+  display: flex;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+}
+
+.product-image {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.specs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.product-specs {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 32rpx;
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+}
+
+.minus, .plus {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.minus.disabled {
+  color: #999;
+}
+
+.quantity {
+  min-width: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.limit {
+  font-size: 24rpx;
+  color: #ff4444;
+  margin-left: 20rpx;
+}
+
+/* 会员卡 */
+.vip-card {
+  margin: 20rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.vip-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.vip-card .action {
+  margin-left: auto;
+  color: #666;
+  font-size: 26rpx;
+}
+
+/* 底部结算栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.select-all {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-section {
+  flex: 1;
+  margin-left: 30rpx;
+}
+
+.total-price {
+  display: flex;
+  align-items: baseline;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-price .price {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.checkout-btn {
+  background: #ff4444;
+  color: #fff;
+  width: 180rpx!important;
+  font-size: 28rpx;
+  padding: 0;
+  border-radius: 15rpx;
+  margin: 0;
+  margin-left: 20rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+} 

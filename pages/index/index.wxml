@@ -1,0 +1,99 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 顶部定位和搜索区域 -->
+    <view class="header">
+      <view class="location">
+        <van-icon name="location" color="#00B578" size="32rpx" />
+        <text>联谊商园·联福苑</text>
+        <van-icon name="arrow" size="32rpx" />
+      </view>
+      <view class="search-bar">
+        <van-icon name="search" size="32rpx" />
+        <input type="text" placeholder="黑胡椒粉" placeholder-class="search-placeholder"/>
+        <button class="search-btn">搜索</button>
+      </view>
+    </view>
+
+    <!-- 商品分类导航 -->
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}" data-name="{{item.name}}">
+        <image src="{{item.image}}" mode="aspectFill"/>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 促销广告banner -->
+    <view class="promo-banner">
+      <image src="/images/demo/yifu.png" mode="widthFix"/>
+    </view>
+
+    <!-- 今日疯抢区域 -->
+    <view class="today-deals">
+      <view class="section-header">
+        <text class="title">今日疯抢</text>
+        <text class="subtitle">好货好价 低价天天抢</text>
+        <text class="more">></text>
+      </view>
+      <scroll-view class="deals-scroll" scroll-x>
+        <view class="deal-item">
+          <image src="/images/demo/yifu.png"/>
+          <view class="price">
+            <text class="current">¥9.9</text>
+            <text class="original">¥12.8</text>
+          </view>
+          <text class="tag">抢</text>
+        </view>
+        <view class="deal-item">
+          <image src="/images/demo/yifu2.png"/>
+          <view class="price">
+            <text class="current">¥6.9</text>
+            <text class="original">¥9.8</text>
+          </view>
+          <text class="tag">抢</text>
+        </view>
+        <view class="deal-item">
+          <image src="/images/demo/yifu3.png"/>
+          <view class="price">
+            <text class="current">¥10.9</text>
+            <text class="original">¥12.5</text>
+          </view>
+          <text class="tag">抢</text>
+        </view>
+        <view class="deal-item">
+          <image src="/images/demo/yifu4.png"/>
+          <view class="price">
+            <text class="current">¥6.99</text>
+            <text class="original">¥7.99</text>
+          </view>
+          <text class="tag">抢</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 商品瀑布流 -->
+    <view class="product-waterfall">
+      <view class="product-item" wx:for="{{products}}" wx:key="id">
+        <image src="{{item.image}}" mode="widthFix" bindtap="onProductTap" data-id="{{item.id}}"/>
+        <view class="product-info">
+          <text class="product-name" bindtap="onProductTap" data-id="{{item.id}}">{{item.name}}</text>
+          <view class="product-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+          <view class="product-price-row">
+            <view class="price-box">
+              <text class="price-symbol">¥</text>
+              <text class="price">{{item.price}}</text>
+              <text class="price-unit">/{{item.unit}}</text>
+            </view>
+            <view class="cart-btn">
+              <van-icon name="shopping-cart" color="#fff" size="40rpx" />
+            </view>
+          </view>
+          <text class="promotion-text">{{item.promotion}}</text>
+          <view class="{{item.specialTag.type === 'cold' ? 'cold-tag' : 'rank-tag'}}">{{item.specialTag.text}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

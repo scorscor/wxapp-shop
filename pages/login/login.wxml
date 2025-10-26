@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="nav-back" bindtap="onNavBack">
+      <van-icon name="arrow-left" size="44rpx" color="#333" />
+    </view>
+    <view class="title">微信登录</view>
+    <view class="right-btns"></view>
+  </view>
+
+  <!-- 微信登录图标 -->
+  <view class="login-icon">
+    <image src="/images/wx-login.png" mode="aspectFit"></image>
+  </view>
+
+  <!-- 登录说明 -->
+  <view class="login-desc">
+    <text>登录后可体验更多功能</text>
+  </view>
+
+  <!-- 用户协议 -->
+  <view class="agreement-container">
+    <scroll-view class="agreement-content" scroll-y>
+      <text class="agreement-title">用户协议与隐私政策</text>
+      <text class="agreement-text">
+        欢迎使用我们的小程序！在您使用我们的服务之前，请仔细阅读以下条款。
+
+        1. 服务条款
+        本协议是您与本小程序所有者之间关于使用本小程序服务的协议。使用本小程序即表示您已同意本协议的所有条款。
+
+        2. 用户信息
+        我们会收集您的微信昵称、头像等公开信息，以便为您提供个性化服务。我们会严格保护您的隐私，未经您的许可，不会向第三方透露您的个人信息。
+
+        3. 信息使用
+        我们收集的信息将用于：
+        - 提供、维护和改进我们的服务
+        - 开发新的服务和功能
+        - 了解用户如何使用我们的服务
+        - 提供个性化的服务内容
+
+        4. 信息安全
+        我们采取合理的安全措施来保护您的个人信息不被未经授权的访问、使用或泄露。
+
+        5. 协议修改
+        我们可能会不时修改本协议，修改后的协议一经公布即代替原协议。如果您继续使用我们的服务，即表示您同意修改后的协议。
+
+        6. 免责声明
+        我们不对因网络故障、系统故障等不可抗力因素导致的服务中断或信息丢失承担责任。
+
+        7. 联系我们
+        如果您对本协议或我们的服务有任何疑问，请联系我们的客服。
+      </text>
+    </scroll-view>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="button-container">
+    <button class="cancel-btn" bindtap="onCancel">取消</button>
+    <button class="agree-btn" bindtap="onAgree">同意并登录</button>
+  </view>
+</view> 

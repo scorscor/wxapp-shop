@@ -1,0 +1,113 @@
+<view class="detail-page">
+  <!-- 顶部图片区域 -->
+  <view class="detail-header">
+    <image class="detail-img" src="{{product.image}}" mode="aspectFill"></image>
+    <view class="header-actions">
+      <view class="back-btn" bindtap="onBack">
+        <van-icon name="arrow-left" size="40rpx" color="#333"/>
+      </view>
+      <view class="right-btns">
+        <van-icon name="share" size="40rpx" color="#333"/>
+        <van-icon name="ellipsis" size="40rpx" color="#333"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品信息区域 -->
+  <view class="product-info">
+    <view class="title-row">
+      <text class="product-name">{{product.name}}</text>
+      <button class="fav-btn" bindtap="onFav">收藏口味</button>
+    </view>
+
+    <!-- 规格选择区域 -->
+    <view class="specs-section">
+      <view class="spec-item">
+        <text class="spec-title">{{product.tempSpecs.title}}</text>
+        <view class="spec-options">
+          <view 
+            class="spec-option {{product.tempSpecs.selected === index ? 'active' : ''}}" 
+            wx:for="{{product.tempSpecs.options}}" 
+            wx:key="id"
+            bindtap="onTempSelect"
+            data-index="{{index}}"
+          >{{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="spec-item">
+        <text class="spec-title">{{product.sugarSpecs.title}}</text>
+        <view class="spec-options">
+          <view 
+            class="spec-option {{product.sugarSpecs.selected === index ? 'active' : ''}}" 
+            wx:for="{{product.sugarSpecs.options}}" 
+            wx:key="id"
+            bindtap="onSugarSelect"
+            data-index="{{index}}"
+          >{{item.name}}</view>
+        </view>
+      </view>
+
+      <!-- 加料选择 -->
+      <view class="spec-item">
+        <text class="spec-title">加料</text>
+        <view class="add-options">
+          <view class="add-option {{item.selected ? 'selected' : ''}}" wx:for="{{product.toppings}}" wx:key="id">
+            <view class="add-option-content">
+              <text class="add-name">{{item.name}}</text>
+              <text class="add-price">¥{{item.price}}</text>
+            </view>
+            <view class="quantity-control" wx:if="{{item.selected}}">
+              <view class="minus-btn" bindtap="onToppingMinus" data-index="{{index}}">
+                <van-icon name="minus" color="#ff4444" size="32rpx" />
+              </view>
+              <text class="quantity">{{item.count || 1}}</text>
+              <view class="plus-btn" bindtap="onToppingPlus" data-index="{{index}}">
+                <van-icon name="plus" color="#fff" size="32rpx" />
+              </view>
+            </view>
+            <view wx:else class="add-btn" bindtap="onToppingSelect" data-index="{{index}}">
+              <van-icon name="plus" color="#ff4444" size="32rpx" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品详情区域 -->
+    <view class="detail-section">
+      <text class="section-title">商品详情</text>
+      <view class="detail-content">
+        <text class="detail-text">{{product.details.description}}</text>
+        <text class="detail-text">{{product.details.notice}}</text>
+        <text class="detail-text">{{product.details.ingredients}}</text>
+        <text class="detail-text">{{product.details.volume}}</text>
+        <text class="detail-text">{{product.details.volumeNote}}</text>
+        <text class="detail-text">{{product.details.disclaimer}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部购买栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-bar1">
+      <view class="left-section">
+        <view class="price-section">
+          <text class="price-symbol">¥</text>
+          <text class="price">{{product.price}}</text>
+        </view>
+        <text class="spec-text">{{specSummary}}</text>
+      </view>
+      <view class="quantity-control">
+        <text class="minus-btn" bindtap="onMinus">-</text>
+        <text class="quantity">{{count}}</text>
+        <text class="plus-btn" bindtap="onPlus">+</text>
+      </view>
+    </view>
+    
+    <view class="right-section">
+      <button class="buy-now" bindtap="onBuy">立即购买</button>
+      <button class="add-cart" bindtap="onAddCart">加入购物车</button>
+    </view>
+  </view>
+</view>

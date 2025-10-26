@@ -1,0 +1,26 @@
+.search-bar {
+  display: block;
+  width: 100%;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+  padding: 16rpx 24rpx;
+  height: 72rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+}
+
+.search-placeholder {
+  color: #999;
+  font-size: 28rpx;
+} 

@@ -1,0 +1,29 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <view class="header-left" bindtap="onNavBack">
+      <van-icon name="arrow-left" size="24px" color="#333" />
+    </view>
+    <view class="header-title">修改昵称</view>
+    <view class="header-right" bindtap="onSave">保存</view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-box">
+      <input 
+        class="nickname-input" 
+        type="text" 
+        value="{{nickname}}" 
+        placeholder="请输入昵称" 
+        maxlength="20" 
+        bindinput="onInput" 
+        focus
+      />
+      <view class="clear-icon" wx:if="{{nickname}}" bindtap="onClear">
+        <van-icon name="clear" size="18px" color="#999" />
+      </view>
+    </view>
+    <view class="input-tips">昵称最多20个字符</view>
+  </view>
+</view> 

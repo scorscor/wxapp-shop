@@ -1,0 +1,113 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="nav-back" bindtap="onNavBack">
+      <van-icon name="arrow-left" size="44rpx" color="#333" />
+    </view>
+    <view class="title">我的订单</view>
+    <view class="right-btns"></view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrapper">
+    <view class="search-bar">
+      <van-icon name="search" size="36rpx" color="#999" />
+      <input 
+        class="search-input" 
+        placeholder="搜索订单" 
+        value="{{searchValue}}" 
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+    </view>
+  </view>
+
+  <!-- 订单分类标签 -->
+  <view class="order-tabs">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-type="all">全部</view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-type="pending">待付款</view>
+    <view class="tab-item {{currentTab === 'shipping' ? 'active' : ''}}" bindtap="switchTab" data-type="shipping">待发货</view>
+    <view class="tab-item {{currentTab === 'receiving' ? 'active' : ''}}" bindtap="switchTab" data-type="receiving">待收货</view>
+    <view class="tab-item {{currentTab === 'review' ? 'active' : ''}}" bindtap="switchTab" data-type="review">待评价</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view class="order-list" scroll-y enable-back-to-top>
+    <block wx:if="{{orderList.length > 0}}">
+      <view class="order-item" wx:for="{{orderList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="order-header">
+          <view class="order-time">{{item.createTime || item.orderTime}}</view>
+          <view class="order-status">{{item.statusText}}</view>
+        </view>
+        <view class="order-products">
+          <scroll-view class="product-scroll" scroll-x>
+            <view class="product-list">
+              <view class="product-item" wx:for="{{item.orderItems || item.products}}" wx:key="id" wx:for-item="product">
+                <image class="product-image" src="{{product.productImage || product.image}}" mode="aspectFill"></image>
+              </view>
+            </view>
+          </scroll-view>
+          <view class="product-count">共{{item.totalCount || item.orderItems.length}}件</view>
+        </view>
+        <view class="order-footer">
+          <view class="order-amount">
+            <text>实付：</text>
+            <text class="price">¥{{item.payAmount || item.totalAmount}}</text>
+          </view>
+          <view class="order-actions" catchtap="stopPropagation">
+            <!-- 待付款 -->
+            <block wx:if="{{item.status === 0}}">
+              <button class="action-btn cancel" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+              <button class="action-btn pay" bindtap="payOrder" data-id="{{item.id}}">立即付款</button>
+            </block>
+            <!-- 待发货 -->
+            <block wx:elif="{{item.status === 1}}">
+              <button class="action-btn" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+            </block>
+            <!-- 待收货 -->
+            <block wx:elif="{{item.status === 2}}">
+              <button class="action-btn" bindtap="confirmReceive" data-id="{{item.id}}">确认收货</button>
+            </block>
+            <!-- 已完成 -->
+            <block wx:elif="{{item.status === 3}}">
+              <button class="action-btn" bindtap="deleteOrder" data-id="{{item.id}}">删除订单</button>
+              <button class="action-btn" bindtap="reviewOrder" data-id="{{item.id}}">去评价</button>
+              <button class="action-btn primary" bindtap="reorder" data-id="{{item.id}}">再次购买</button>
+            </block>
+            <!-- 已取消 -->
+            <block wx:elif="{{item.status === 4}}">
+              <button class="action-btn" bindtap="deleteOrder" data-id="{{item.id}}">删除订单</button>
+              <button class="action-btn primary" bindtap="reorder" data-id="{{item.id}}">再次购买</button>
+            </block>
+            <!-- 已退款 -->
+            <block wx:elif="{{item.status === 5}}">
+              <button class="action-btn" bindtap="deleteOrder" data-id="{{item.id}}">删除订单</button>
+              <button class="action-btn primary" bindtap="reorder" data-id="{{item.id}}">再次购买</button>
+            </block>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && orderList.length === 0}}">
+      <image class="empty-icon" src="/images/empty-order.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无相关订单</text>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading && pageNum === 1}}">
+      <van-loading size="24px" color="#999">加载中...</van-loading>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{orderList.length > 0 && loading && pageNum > 1}}">
+      <van-loading size="20px" color="#999">加载更多...</van-loading>
+    </view>
+    
+    <!-- 无更多数据 -->
+    <view class="no-more" wx:if="{{orderList.length > 0 && !hasMore && !loading}}">
+      没有更多订单了
+    </view>
+  </scroll-view>
+</view> 

@@ -1,0 +1,6 @@
+<view class="search-bar" bindtap="onSearchTap">
+  <view class="search-input-wrapper">
+    <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+    <text class="search-placeholder">搜索商品</text>
+  </view>
+</view> 

@@ -1,0 +1,52 @@
+<view class="container" catchtouchmove="preventScroll">
+  <search-bar />
+  <view class="category-page">
+    <!-- 左侧分类导航 -->
+    <view class="category-nav">
+      <view 
+        class="nav-item {{currentCategory === index ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        bindtap="onCategoryTap"
+        data-index="{{index}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view 
+      class="product-list" 
+      scroll-y 
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      enhanced
+      show-scrollbar="{{false}}"
+      scroll-anchoring="{{true}}"
+      scroll-with-animation="{{true}}"
+      bounces="{{false}}"
+    >
+      <view class="product-item" wx:for="{{currentProducts}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <image src="{{item.image}}" mode="aspectFill" class="product-image"/>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.desc}}</text>
+          <view class="price-row">
+            <text class="price-symbol">¥</text>
+            <text class="price">{{item.price}}</text>
+            <view class="cart-btn" catchtap="onAddCart" data-id="{{item.id}}">
+              <van-icon name="shopping-cart" color="#fff" size="40rpx" />
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 加载提示 -->
+      <view class="loading-tips" wx:if="{{isLastCategory}}">已经到底啦~</view>
+      <!-- 松开跳转提示 -->
+      <view class="release-tips {{showReleaseTips ? 'show' : ''}}" wx:if="{{!isLastCategory}}">
+        松开自动跳转下一分类
+      </view>
+    </scroll-view>
+  </view>
+</view> 

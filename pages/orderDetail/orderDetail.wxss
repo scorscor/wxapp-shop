@@ -1,0 +1,286 @@
+.container {
+  min-height: 100vh;
+  background: #f7f7f7;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部导航栏 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.nav-back {
+  padding: 10rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.right-btns {
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 订单状态 */
+.status-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.status-header {
+  margin-bottom: 30rpx;
+}
+
+.status-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.status-desc {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+
+.action-btn {
+  padding: 0 30rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 26rpx;
+  border-radius: 30rpx;
+  background: #fff;
+}
+
+.action-btn.delete {
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.action-btn.reorder {
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+/* 配送信息 */
+.delivery-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.delivery-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.delivery-item:last-child {
+  margin-bottom: 0;
+}
+
+.delivery-item .label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.delivery-item .value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.delivery-item .phone {
+  font-size: 28rpx;
+  color: #333;
+  margin-left: 20rpx;
+}
+
+/* 商品列表 */
+.products-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.product-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.product-price {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.product-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-width: 160rpx;
+}
+
+.actual-price {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.quantity {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.add-cart {
+  width: 160rpx!important;
+  height: 48rpx;
+  line-height: 48rpx;
+  font-size: 24rpx;
+  color: #07c160;
+  border: 1rpx solid #07c160;
+  border-radius: 24rpx;
+  background: #fff;
+  padding: 0;
+  text-align: center;
+}
+
+/* 订单金额信息 */
+.price-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.price-item:last-child {
+  margin-bottom: 0;
+}
+
+.price-item .label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.price-item .value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.price-item .discount {
+  color: #ff4444;
+}
+
+.price-item.total {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.price-item.total .label {
+  font-weight: bold;
+}
+
+.price-item.total .value.highlight {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+/* 订单信息 */
+.order-info-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item .label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-item .value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.value-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.copy {
+  margin-left: 20rpx;
+  font-size: 24rpx;
+  color: #07c160;
+}
+
+/* 联系客服 */
+.contact-service {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+} 

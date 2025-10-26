@@ -1,0 +1,105 @@
+/* pages/userInfo/userInfo.wxss */
+
+/* 容器 */
+.container {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+  padding-bottom: 30rpx;
+}
+
+/* 页面头部 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left, .header-right {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 加载中 */
+.loading {
+  margin-top: 200rpx;
+}
+
+/* 用户信息列表 */
+.user-info {
+  margin-top: 20rpx;
+  background-color: #ffffff;
+}
+
+/* 头像按钮样式 */
+.avatar-item-btn {
+  width: 100%!important;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  overflow: visible;
+}
+
+.avatar-item-btn::after {
+  border: none;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.item-label {
+  font-size: 28rpx;
+  color: #333;
+  width: 80rpx; /* 固定宽度，确保左对齐 */
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666;
+  flex: 1;
+  justify-content: flex-end; /* 内容靠右对齐 */
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.item-content van-icon {
+  margin-left: 10rpx;
+}
+
+/* 底部提示 */
+.footer-tips {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  margin-top: 30rpx;
+  padding: 0 30rpx;
+}

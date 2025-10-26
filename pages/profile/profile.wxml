@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="user-info">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" bindtap="goToLogin"></image>
+    <view class="user-detail">
+      <text class="nickname" bindtap="goToLogin">{{userInfo.nickName}}</text>
+      <view class="bind-phone" wx:if="{{isLogin}}">
+        <text>让我们了解你更多</text>
+        <text class="bind-btn" bindtap="goToBindPhone">绑定手机号 ></text>
+      </view>
+      <view class="bind-phone" wx:else>
+        <text class="login-tip">点击头像或昵称登录</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-section">
+    <view class="section-header">
+      <text>我的订单</text>
+      <view class="view-all" bindtap="viewAllOrders">
+        <text>查看全部</text>
+        <van-icon name="arrow" color="#999999" size="28rpx" />
+      </view>
+    </view>
+    <view class="order-types">
+      <view class="order-type-item" wx:for="{{orderTypes}}" wx:key="id" bindtap="goToOrderList" data-type="{{item.type}}">
+        <van-icon name="{{item.iconClass}}" size="50rpx" color="#333333"/>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="member-section">
+    <view class="member-title">会员活动</view>
+    <view class="member-cards">
+      <view class="member-card recharge">
+        <view class="card-content">
+          <text class="card-title">在线充值</text>
+          <image class="card-icon" src="/images/recharge-icon.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <view class="member-card sign-in">
+        <view class="card-content">
+          <text class="card-title">签到有礼</text>
+          <image class="card-icon" src="/images/gift-icon.png" mode="aspectFit"></image>
+        </view>
+        <view class="red-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="id" bindtap="handleMenuItemClick" data-id="{{item.id}}">
+      <view class="menu-left">
+        <van-icon name="{{item.iconClass}}" size="40rpx" color="#333333" />
+        <text class="menu-text">{{item.name}}</text>
+      </view>
+      <van-icon name="arrow" color="#999999" size="28rpx" />
+    </view>
+  </view>
+</view> 

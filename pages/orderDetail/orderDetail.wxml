@@ -1,0 +1,107 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="nav-back" bindtap="onNavBack">
+      <van-icon name="arrow-left" size="44rpx" color="#333" />
+    </view>
+    <view class="title">订单详情</view>
+    <view class="right-btns">
+      <van-icon name="ellipsis" size="44rpx" color="#333" />
+      <van-icon name="service" size="44rpx" color="#333" />
+    </view>
+  </view>
+
+  <!-- 订单状态 -->
+  <view class="status-section">
+    <view class="status-header">
+      <text class="status-text">已取消 ></text>
+      <text class="status-desc">订单未支付，已自动取消</text>
+    </view>
+    <view class="action-buttons">
+      <button class="action-btn delete" bindtap="deleteOrder">删除订单</button>
+      <button class="action-btn reorder" bindtap="reorder">再来一单</button>
+    </view>
+  </view>
+
+  <!-- 配送信息 -->
+  <view class="delivery-section">
+    <view class="delivery-item">
+      <text class="label">预约时间</text>
+      <text class="value">尽快送达（大约17:17）</text>
+    </view>
+    <view class="delivery-item">
+      <text class="label">收货信息</text>
+      <text class="value">联通南园联通苑20-306</text>
+      <text class="phone">陈 15861317151</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="products-section">
+    <view class="product-item" wx:for="{{products}}" wx:key="id">
+      <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">原价：¥{{item.price}}/份</text>
+      </view>
+      <view class="product-right">
+        <text class="actual-price">实付¥{{item.actualPrice}}</text>
+        <text class="quantity">数量：{{item.quantity}}份</text>
+        <button class="add-cart" bindtap="addToCart" data-id="{{item.id}}">加购物车</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单金额信息 -->
+  <view class="price-section">
+    <view class="price-item">
+      <text class="label">商品金额</text>
+      <text class="value">¥{{orderInfo.totalAmount}}</text>
+    </view>
+    <view class="price-item">
+      <text class="label">配送费</text>
+      <text class="value">¥{{orderInfo.deliveryFee}}</text>
+    </view>
+    <view class="price-item">
+      <text class="label">包装费</text>
+      <text class="value">¥{{orderInfo.packageFee}}</text>
+    </view>
+    <view class="price-item">
+      <text class="label">礼品卡</text>
+      <text class="value discount">-¥{{orderInfo.giftCard}}</text>
+    </view>
+    <view class="price-item total">
+      <text class="label">实付金额</text>
+      <text class="value highlight">¥{{orderInfo.actualAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info-section">
+    <view class="info-item">
+      <text class="label">订单编号</text>
+      <view class="value-wrap">
+        <text class="value">{{orderInfo.orderNo}}</text>
+        <text class="copy" bindtap="copyOrderNo">复制</text>
+      </view>
+    </view>
+    <view class="info-item">
+      <text class="label">下单时间</text>
+      <text class="value">{{orderInfo.orderTime}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">如遇缺货</text>
+      <text class="value">缺货时与我电话沟通</text>
+    </view>
+    <view class="info-item">
+      <text class="label">支付方式</text>
+      <text class="value">余额支付</text>
+    </view>
+  </view>
+
+  <!-- 联系客服 -->
+  <view class="contact-service" bindtap="contactService">
+    <van-icon name="service" size="40rpx" color="#333" />
+    <text>联系客服</text>
+  </view>
+</view> 
